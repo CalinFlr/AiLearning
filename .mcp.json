@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "todos-sqlite": {
+      "command": "C:/Users/CalinFlorea/AppData/Roaming/Python/Python314/Scripts/mcp-server-sqlite.exe",
+      "args": ["--db-path", "C:/Workspace/AI_Learning/nivel7/exercitii/data/todos.db"]
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "agent",
+            "prompt": "A Python file was just edited. Here are the tool details: $ARGUMENTS\n\nDo the following:\n1. Extract the file_path from the tool input\n2. If the file is NOT a .py file inside 'AI_Learning', do nothing and exit\n3. If it IS a .py file inside 'AI_Learning':\n   a. Find the corresponding test file (test_*.py) in the same directory\n   b. If a test file exists, run it with Bash and capture the output\n   c. Report the result back as: 'TESTE [PASS/FAIL]: <rezultat>'\n   d. If tests fail, explain which test failed and why",
+            "timeout": 60,
+            "statusMessage": "Verific testele..."
+          }
+        ]
+      }
+    ]
+  }
+}

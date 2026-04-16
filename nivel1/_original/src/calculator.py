@@ -1,0 +1,41 @@
+"""
+Calculator simplu — folosit pentru practica Claude Code Basics.
+"""
+
+
+def aduna(a, b):
+    return a + b
+
+
+def scade(a, b):
+    return a - b
+
+
+def inmulteste(a, b):
+    return a * b
+
+
+def imparte(a, b):
+    if b == 0:
+        raise ValueError("Nu se poate imparti la zero!")
+    return a / b
+
+
+def calculeaza(operatie, a, b):
+    operatii = {
+        "aduna": aduna,
+        "scade": scade,
+        "inmulteste": inmulteste,
+        "imparte": imparte,
+    }
+    if operatie not in operatii:
+        raise ValueError(f"Operatie necunoscuta: {operatie}")
+    return operatii[operatie](a, b)
+
+
+if __name__ == "__main__":
+    print("Calculator Demo")
+    print(f"5 + 3 = {aduna(5, 3)}")
+    print(f"10 - 4 = {scade(10, 4)}")
+    print(f"6 * 7 = {inmulteste(6, 7)}")
+    print(f"15 / 3 = {imparte(15, 3)}")
