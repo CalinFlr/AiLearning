@@ -6,18 +6,22 @@ import math
 
 
 def aduna(a: float, b: float) -> float:
+    """Returneaza suma a doua numere."""
     return a + b
 
 
 def scade(a: float, b: float) -> float:
+    """Returneaza diferenta dintre doua numere (a - b)."""
     return a - b
 
 
 def inmulteste(a: float, b: float) -> float:
+    """Returneaza produsul a doua numere."""
     return a * b
 
 
 def imparte(a: float, b: float) -> float:
+    """Returneaza catul impartirii lui a la b. Ridica ValueError daca b este zero sau argumentele nu sunt numere."""
     if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
         raise ValueError("Argumentele trebuie sa fie numere!")
     if b == 0:
@@ -26,22 +30,26 @@ def imparte(a: float, b: float) -> float:
 
 
 def putere(a: float, b: float) -> float:
+    """Returneaza a ridicat la puterea b."""
     return a ** b
 
 
 def modulo(a: float, b: float) -> float:
+    """Returneaza restul impartirii lui a la b. Ridica ValueError daca b este zero."""
     if b == 0:
         raise ValueError("Nu se poate calcula modulo cu zero!")
     return a % b
 
 
 def radical(a: float) -> float:
+    """Returneaza radicalul patrat al lui a. Ridica ValueError daca a este negativ."""
     if a < 0:
         raise ValueError("Nu se poate calcula radicalul unui numar negativ!")
     return math.sqrt(a)
 
 
 def calculeaza(operatie: str, a: float, b: float) -> float:
+    """Executa operatia matematica specificata prin nume asupra argumentelor a si b."""
     operatii = {
         "aduna": aduna,
         "scade": scade,
