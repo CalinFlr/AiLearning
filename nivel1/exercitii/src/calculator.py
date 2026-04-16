@@ -5,19 +5,19 @@ Calculator simplu — folosit pentru practica Claude Code Basics.
 import math
 
 
-def aduna(a, b):
+def aduna(a: float, b: float) -> float:
     return a + b
 
 
-def scade(a, b):
+def scade(a: float, b: float) -> float:
     return a - b
 
 
-def inmulteste(a, b):
+def inmulteste(a: float, b: float) -> float:
     return a * b
 
 
-def imparte(a, b):
+def imparte(a: float, b: float) -> float:
     if not isinstance(a, (int, float)) or not isinstance(b, (int, float)):
         raise ValueError("Argumentele trebuie sa fie numere!")
     if b == 0:
@@ -25,23 +25,23 @@ def imparte(a, b):
     return a / b
 
 
-def putere(a, b):
+def putere(a: float, b: float) -> float:
     return a ** b
 
 
-def modulo(a, b):
+def modulo(a: float, b: float) -> float:
     if b == 0:
         raise ValueError("Nu se poate calcula modulo cu zero!")
     return a % b
 
 
-def radical(a):
+def radical(a: float) -> float:
     if a < 0:
         raise ValueError("Nu se poate calcula radicalul unui numar negativ!")
     return math.sqrt(a)
 
 
-def calculeaza(operatie, a, b):
+def calculeaza(operatie: str, a: float, b: float) -> float:
     operatii = {
         "aduna": aduna,
         "scade": scade,
