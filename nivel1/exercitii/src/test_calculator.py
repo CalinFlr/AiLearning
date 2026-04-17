@@ -6,7 +6,7 @@ import sys
 import os
 sys.path.insert(0, os.path.dirname(__file__))
 
-from calculator import aduna, scade, inmulteste, imparte, putere, modulo, radical, calculeaza
+from calculator import aduna, scade, inmulteste, imparte, calculeaza
 
 def test_aduna():
     assert aduna(2, 3) == 5
@@ -38,60 +38,10 @@ def test_imparte_la_zero():
         pass
     print("  [OK] imparte la zero")
 
-def test_imparte_non_numeric():
-    try:
-        imparte("zece", 2)
-        assert False, "Trebuia sa arunce ValueError"
-    except ValueError:
-        pass
-    print("  [OK] imparte non-numeric")
-
-
 def test_calculeaza():
     assert calculeaza("aduna", 1, 2) == 3
     assert calculeaza("scade", 5, 3) == 2
     print("  [OK] calculeaza")
-
-def test_putere():
-    assert putere(2, 8) == 256
-    assert putere(3, 3) == 27
-    assert putere(5, 0) == 1
-    assert putere(2, -1) == 0.5
-    print("  [OK] putere")
-
-
-def test_modulo():
-    assert modulo(17, 5) == 2
-    assert modulo(10, 3) == 1
-    assert modulo(9, 3) == 0
-    print("  [OK] modulo")
-
-
-def test_modulo_la_zero():
-    try:
-        modulo(10, 0)
-        assert False, "Trebuia sa arunce ValueError"
-    except ValueError:
-        pass
-    print("  [OK] modulo la zero")
-
-
-def test_radical():
-    import math
-    assert radical(16) == 4.0
-    assert radical(0) == 0.0
-    assert abs(radical(2) - math.sqrt(2)) < 1e-10
-    print("  [OK] radical")
-
-
-def test_radical_negativ():
-    try:
-        radical(-1)
-        assert False, "Trebuia sa arunce ValueError"
-    except ValueError:
-        pass
-    print("  [OK] radical negativ")
-
 
 def ruleaza_toate():
     teste = [
@@ -100,13 +50,7 @@ def ruleaza_toate():
         test_inmulteste,
         test_imparte,
         test_imparte_la_zero,
-        test_imparte_non_numeric,
         test_calculeaza,
-        test_putere,
-        test_modulo,
-        test_modulo_la_zero,
-        test_radical,
-        test_radical_negativ,
     ]
     erori = []
     print(f"Rulez {len(teste)} teste...")

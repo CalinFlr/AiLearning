@@ -3,9 +3,8 @@ Manager de TODO-uri — folosit pentru practica Claude Code Basics.
 """
 import json
 import os
-from config import TODOS_FILE
 
-TODO_FILE = TODOS_FILE
+TODO_FILE = "data/todos.json"
 
 
 def incarca_todos():
@@ -16,7 +15,7 @@ def incarca_todos():
 
 
 def salveaza_todos(todos):
-    os.makedirs(TODO_FILE.parent, exist_ok=True)
+    os.makedirs(os.path.dirname(TODO_FILE), exist_ok=True)
     with open(TODO_FILE, "w", encoding="utf-8") as f:
         json.dump(todos, f, ensure_ascii=False, indent=2)
 
@@ -39,16 +38,6 @@ def marcheaza_completat(todo_id):
     for todo in todos:
         if todo["id"] == todo_id:
             todo["completat"] = True
-            salveaza_todos(todos)
-            return todo
-    raise ValueError(f"TODO cu id {todo_id} nu exista!")
-
-
-def sterge_todo(todo_id):
-    todos = incarca_todos()
-    for todo in todos:
-        if todo["id"] == todo_id:
-            todos.remove(todo)
             salveaza_todos(todos)
             return todo
     raise ValueError(f"TODO cu id {todo_id} nu exista!")
