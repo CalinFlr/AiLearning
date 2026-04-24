@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git -C C:/Workspace/AI_Learning/ remote -v)",
+      "Bash(git -C C:/Workspace/AI_Learning_SDK/ status)",
+      "Bash(git -C C:/Workspace/AI_Learning/ log --oneline -5)",
+      "Bash(gh repo *)",
+      "Bash(git init *)",
+      "Bash(git remote *)",
+      "Bash(git fetch *)",
+      "Bash(git checkout *)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ]
+  }
+}
